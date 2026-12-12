@@ -62,14 +62,14 @@ if ! command -v brew >/dev/null 2>&1; then
   exit 1
 fi
 
-# 2. Find a Python 3.11+ to build the environment with.
+# 2. Find a Python 3.11.5+ to build the environment with.
 #    On Apple Silicon we require an *arm64* interpreter (Homebrew's, under
 #    /opt/homebrew). A universal2 or x86 Python — e.g. the python.org installer
 #    at /usr/local — produces a venv whose compiled extensions get loaded as the
 #    wrong architecture when launched from the .app bundle (Cookbook then dies
 #    with "incompatible architecture"). So on arm64 we only look under
 #    /opt/homebrew and install Homebrew's python@3.11 if it's missing. On Intel
-#    (or non-mac) we just use whatever Python 3.11+ is on PATH.
+#    (or non-mac) we just use whatever Python 3.11.5+ is on PATH.
 PY=""
 if [ "$(uname -m)" = "arm64" ]; then
   cands="/opt/homebrew/bin/python3.13 /opt/homebrew/bin/python3.12 /opt/homebrew/bin/python3.11"
@@ -78,7 +78,7 @@ else
 fi
 for cand in $cands; do
   p="$(command -v "$cand" 2>/dev/null)" || continue
-  if "$p" -c 'import sys; raise SystemExit(0 if sys.version_info[:2] >= (3, 11) else 1)' 2>/dev/null; then
+  if "$p" -c 'import sys; raise SystemExit(0 if sys.version_info[:3] >= (3, 11, 5) else 1)' 2>/dev/null; then
     PY="$p"; break
   fi
 done
@@ -121,7 +121,7 @@ brew_ensure tmux tmux
 brew_ensure llama-server llama.cpp
 
 if [ -z "$PY" ] || [ ! -x "$PY" ]; then
-  echo "✗ Couldn't find a Python 3.11+ to build the environment with."
+  echo "✗ Couldn't find a Python 3.11.5+ to build the environment with."
   echo "  Check: ls /opt/homebrew/bin/python3*  (or install one: brew install python@3.11)"
   exit 1
 fi

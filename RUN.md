@@ -6,7 +6,7 @@ login. Bind it to loopback; do not expose its privileged API to the internet.
 
 ## Python installation
 
-Use Python 3.11 for the test-compatible baseline. In a fresh checkout:
+Use Python 3.11.5 or later for the test-compatible baseline. In a fresh checkout:
 
 ```sh
 python -m venv .venv
