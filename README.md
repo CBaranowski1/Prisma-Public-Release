@@ -88,7 +88,7 @@ pip install -r requirements.txt
 python setup.py
 python -m uvicorn app:app --host 127.0.0.1 --port 7000
 ```
-Requirements: Python 3.11+. Cookbook also needs `tmux` for background model
+Requirements: Python 3.11.5+. Cookbook also needs `tmux` for background model
 downloads and serves. The app itself is lightweight; local model serving is the
 heavy part and depends on the model, runtime, GPU, and VRAM, so small hosts can
 connect to API or remote model servers instead. Keep the application on
@@ -284,9 +284,9 @@ python -m uvicorn app:app --host 127.0.0.1 --port 7000
 ```
 
 If `python` points at an older interpreter, use `py -3.12` (or another installed
-3.11+ version) for the venv step.
+3.11.5+ version) for the venv step.
 
-**Requirements:** Python 3.11+. The core app (chat, agent, memory, documents,
+**Requirements:** Python 3.11.5+. The core app (chat, agent, memory, documents,
 email, calendar, deep research) runs fully native. For full **Cookbook** background
 model downloads and the agent shell tool, also install
 [Git for Windows](https://git-scm.com/download/win) (provides `bash.exe`).

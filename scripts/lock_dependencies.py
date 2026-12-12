@@ -21,7 +21,7 @@ def _compile(source: str, output: str) -> None:
             "compile",
             "--universal",
             "--python-version",
-            "3.11",
+            "3.11.5",  # Minimum Python patch supported by Soup Sieve 4.
             "--generate-hashes",
             "--output-file",
             output,
